@@ -5,11 +5,10 @@
   --foreground: #171717;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@theme {
+  --color-background: #000000;
+  --color-primary: #DFBB7F;
+  --font-body: var(--carmenSans);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,5 +21,76 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: Carmen Sans, sans-serif;
+}
+
+/* Button */
+.btn{
+  @apply flex px-3 py-1.5 rounded;
+}
+.btn-primary {
+  @apply border bg-primary;
+}
+.btn-outlined{
+  @apply border border-white rounded hover:bg-primary hover:text-white;
+}
+
+/* Hero Section */
+.hero-wrapper{
+  @apply w-screen h-screen xl:h-[80vh] block py-5 space-y-5 justify-items-center bg-[url(/img/hero-bg.png)] bg-cover bg-center;
+};
+.hero-container{
+  @apply w-full grid grid-cols-1 md:grid-cols-2 gap-y-5 md:gap-x-8;
+}
+
+/* Form */
+.input-field{
+  @apply flex flex-col space-y-0.5;
+}
+label{
+  @apply text-sm text-black/20;
+}
+input{
+  @apply text-black font-medium py-1 border-b focus:outline-0
+}
+
+/* Footer */
+footer p{
+  @apply text-sm lg:text-xl text-center lg:text-start;
+}
+
+/* Benefits */
+.benefit-title{
+  @apply font-semibold text-xl text-center lg:text-start;
+}
+.benefit-description{
+  @apply text-sm text-center lg:text-start;
+}
+
+/* Product Details */
+.icon-wrapper{
+  @apply flex space-x-4 items-center;
+}
+.icon{
+  @apply h-8 w-8;
+}
+.icon-bg{
+  @apply block h-10 w-10 p-3 justify-center items-center bg-primary rounded-full;
+}
+.detail-title{
+  @apply text-black;
+}
+
+
+/* Swiper */
+.swiper-slide{
+  height: 30rem !important;
+  width: 20rem !important;
+}
+
+@media (max-width: 1280px) {
+  .swiper-slide{
+    height: 40rem !important;
+    width: 28.75rem !important;
+  }
 }
