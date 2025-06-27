@@ -15,7 +15,6 @@ const SectionContact = () => {
       scrollTrigger:{
         trigger: contactRef.current,
         start: "top 80%",
-        markers: true,
       }
     });
     const q = gsap.utils.selector(contactRef);

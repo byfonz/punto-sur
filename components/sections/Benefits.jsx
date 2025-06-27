@@ -35,7 +35,6 @@ const Benefits = () => {
       scrollTrigger: {
         trigger: benefitsRef.current,
         start: "top 80%",
-        markers: true,
       },
     });
     const q = gsap.utils.selector(benefitsRef);

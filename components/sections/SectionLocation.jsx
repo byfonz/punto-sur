@@ -14,7 +14,6 @@ const SectionLocation = () => {
       scrollTrigger:{
         trigger: locationRef.current,
         start: "top 80%",
-        markers: true
       }
     });
     const q = gsap.utils.selector(locationRef);

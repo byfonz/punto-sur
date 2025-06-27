@@ -14,7 +14,6 @@ const ProductDetails = () => {
       scrollTrigger: {
         trigger: productDetailsRef.current,
         start: "top 80%",
-        markers: true,
       },
     });
     const q = gsap.utils.selector(productDetailsRef);

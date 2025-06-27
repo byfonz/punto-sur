@@ -87,7 +87,6 @@ const Product = () => {
       scrollTrigger:{
         trigger: productRef.current,
         start: "top 80%",
-        markers: true,
       }
     });
     const q = gsap.utils.selector(productRef);
@@ -142,9 +141,7 @@ const Product = () => {
       <div className="block w-full h-full px-6 md:px-8 lg:px-10 py-10 space-y-10 justify-items-center bg-white">
         <div className="grid grid-cols-1 md:grid-cols-2 container py-10 space-y-5 justify-items-center justify-between">
           <div className="col-span-1 w-full justify-items-center md:justify-start">
-            <h3 className="w-full text-4xl xl:text-7xl font-semibold text-center md:text-start text-black">
-              Modelo B
-            </h3>
+            <h3 className="w-full text-4xl xl:text-7xl font-semibold text-center md:text-start text-black">Modelo B</h3>
           </div>
           <div className="col-span-1 space-y-1 lg:space-y-5 xl:space-y-6 justify-items-center md:justify-items-start">
             <p className="product-body xl:text-3xl text-black text-center md:text-left">
