@@ -1,8 +1,13 @@
 "use client";
 import React from "react";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import ScrollTrigger from "gsap/ScrollTrigger";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import ProductDetails from "../ProductDetails";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const slides = [
   {
@@ -75,54 +80,111 @@ const slides = [
 ];
 
 const Product = () => {
-  return (
-   <div className="w-scren justify-center">
-     <div className="block w-full h-full px-6 md:px-8 lg:px-10 pb-10 space-y-10 justify-items-center bg-white">
-      <div className="grid grid-cols-1 md:grid-cols-2 py-10 space-y-5 justify-items-center justify-between">
-        <div className="col-span-1 w-full justify-items-center md:justify-start">
-          <h3 className="w-full text-4xl font-semibold text-black">Modelo B</h3>
-        </div>
-        <div className="col-span-1 space-y-1 justify-items-center md:justify-items-start">
-          <p className="text-black text-center md:text-left">
-            Espacios modernos, domótica y diseño funcional. Conócelo y{" "}
-            <span className="font-semibold">
-              aprovecha el 15% de descuento.
-            </span>
-          </p>
-          <button className="btn btn-primary">Quiero Apartar Mi Depa</button>
-        </div>
-      </div>
-      {/* Product Details */}
-      <ProductDetails/>
-      {/* Carousel Slider */}
-      <div className="container justify-center">
-        <Swiper
-        spaceBetween={32}
-        breakpoints={{
-          640: { slidesPerView: 1 },
-          768: { slidesPerView: 2 },
-          1024: { slidesPerView: 3 },
-        }}
-      >
-        {slides.map((slide) => (
-          <SwiperSlide
-            key={slide.id}
-            style={{
-              backgroundImage: `url('${slide.image}')`,
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-              border: "1.5rem",
-              borderRadius: "1.5rem",
-              height: "30rem",
-              width: '16.5rem'
-            }}
+  const productRef = useRef(null);
 
-          />
-        ))}
-      </Swiper>
+  useEffect(() => {
+    const tl = gsap.timeline({
+      scrollTrigger:{
+        trigger: productRef.current,
+        start: "top 80%",
+        markers: true,
+      }
+    });
+    const q = gsap.utils.selector(productRef);
+
+    tl.fromTo(
+      q("h3"),
+      {
+        opacity: 0,
+        y: 100,
+      },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 1.5,
+        delay: 0.5,
+        ease: "power2.inOut",
+      }
+    );
+
+    tl.fromTo(
+      q(".product-body"),
+      {
+        opacity: 0,
+        y: 100,
+      },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 1.5,
+        delay: 0.5,
+        ease: "power2.inOut",
+      }
+    );
+
+    tl.fromTo(
+      q("button"),
+      {
+        opacity: 0,
+        y: 100,
+      },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.75,
+        ease: 'power2.inOut',
+      }
+    );
+  });
+
+  return (
+    <div ref={productRef} className="w-scren justify-center">
+      <div className="block w-full h-full px-6 md:px-8 lg:px-10 py-10 space-y-10 justify-items-center bg-white">
+        <div className="grid grid-cols-1 md:grid-cols-2 container py-10 space-y-5 justify-items-center justify-between">
+          <div className="col-span-1 w-full justify-items-center md:justify-start">
+            <h3 className="w-full text-4xl xl:text-7xl font-semibold text-center md:text-start text-black">
+              Modelo B
+            </h3>
+          </div>
+          <div className="col-span-1 space-y-1 lg:space-y-5 xl:space-y-6 justify-items-center md:justify-items-start">
+            <p className="product-body xl:text-3xl text-black text-center md:text-left">
+              Espacios modernos, domótica y diseño funcional. Conócelo y{" "}
+              <span className="font-semibold">
+                aprovecha el 15% de descuento.
+              </span>
+            </p>
+            <button className="btn btn-primary">Quiero Apartar Mi Depa</button>
+          </div>
+        </div>
+        {/* Product Details */}
+        <ProductDetails />
+        {/* Carousel Slider */}
+        <div className="container justify-center">
+          <Swiper
+            spaceBetween={32}
+            breakpoints={{
+              640: { slidesPerView: 1 },
+              768: { slidesPerView: 2 },
+              1024: { slidesPerView: 3 },
+            }}
+          >
+            {slides.map((slide) => (
+              <SwiperSlide
+                key={slide.id}
+                style={{
+                  backgroundImage: `url('${slide.image}')`,
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                  border: "1.5rem",
+                  borderRadius: "1.5rem",
+                  height: "30rem",
+                }}
+              />
+            ))}
+          </Swiper>
+        </div>
       </div>
     </div>
-   </div>
   );
 };
 

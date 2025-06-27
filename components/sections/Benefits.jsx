@@ -1,4 +1,10 @@
+"use client";
 import React from "react";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import ScrollTrigger from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const benefits = [
   {
@@ -22,12 +28,120 @@ const benefits = [
 ];
 
 const Benefits = () => {
+  const benefitsRef = useRef(null);
+
+  useEffect(() => {
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: benefitsRef.current,
+        start: "top 80%",
+        markers: true,
+      },
+    });
+    const q = gsap.utils.selector(benefitsRef);
+
+    tl.fromTo(
+      q(".section-subheading", "span"),
+      {
+        y: 100,
+        opacity: 0,
+      },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 1,
+        ease: "power3.inOut",
+      }
+    );
+
+    tl.fromTo(
+      q("h3"),
+      {
+        y: 100,
+        opacity: 0,
+        duration: 1,
+        delay: 0.75,
+        ease: "power3.inOut",
+      },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 1,
+        delay: 0.5,
+        ease: "power3.inOut",
+      }
+    );
+
+    const benefit = q(".benefit-icon");
+
+    benefit.forEach((item, i) => {
+      const bg = item.querySelector(".benefit-icon-bg");
+      const icon = item.querySelector(".benefit-icon");
+      const title = item.querySelector(".benefit-title");
+      const description = item.querySelector(".benefit-description");
+
+      tl.fromTo(
+        bg,
+        {
+          scale: 0,
+          opacity: 0,
+        },
+        {
+          scale: 1,
+          opacity: 1,
+          duration: 1,
+          ease: "power3.inOut",
+        }
+      )
+        .fromTo(
+          icon,
+          {
+            opacity: 0,
+            y: 100,
+          },
+          {
+            opacity: 1,
+            y: 0,
+            ease: "power2.inOut",
+            delay: 0.5,
+          }
+        )
+        .fromTo(
+          title,
+          {
+            opacity: 0,
+            y: 100,
+          },
+          {
+            opacity: 1,
+            y: 0,
+            delay: 0.3,
+            ease: "power2.inOut",
+          }
+        )
+        .fromTo(
+          description,
+          {
+            opacity: 0,
+          },
+          {
+            opacity: 1,
+            delay: 0.75,
+            ease: "power2.inOut",
+          }
+        );
+    });
+  });
+
   return (
-    <div className="w-full block justify-items-center items-start  bg-black">
-      <div className="container px-6 md:px-6 lg:px-10 py-10 border-t boder-primary">
+    <div
+      ref={benefitsRef}
+      className="w-screen block justify-items-center items-start border-t boder-primary bg-black "
+    >
+      <div className="container px-6 md:px-6 lg:px-10 py-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-y-3 pb-8 justify-between">
           <div className="col-span-1">
-            <p>
+            <p className="section-subheading xl:text-3xl">
               Por qué elegir{" "}
               <span className="font-semibold uppercase text-primary">
                 Punto Sur
@@ -35,7 +149,7 @@ const Benefits = () => {
             </p>
           </div>
           <div className="col-span-1">
-            <h3 className="text-4xl font-medium">
+            <h3 className="text-4xl xl:text-5xl leading-12 xl:leading-16 font-medium">
               Combina diseño moderno, ubicación estratégica y amenidades
               exclusivas en un desarrollo{" "}
               <span className="text-black bg-primary">
@@ -44,16 +158,20 @@ const Benefits = () => {
             </h3>
           </div>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-y-4 border-t border-primary">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-y-4 ">
           {benefits.map((item) => (
             <div
               key={item.id}
-              className="col-span-1 pt-6 space-x-2.5 justify-items-center  items-center"
+              className="benefit-container col-span-1 pt-6 space-x-2.5 justify-items-center  items-center"
             >
               <div className="block w-full space-y-2 justify-items-center">
-                <div className="w-18 h-18 justify-items-center place-content-center rounded-full border border-primary">
-                  <img src={`${item.icon}`} className="h-8" />
+                {/* Icon */}
+                <div className="w-full justify-items-center">
+                  <div className="benefit-icon-bg w-18 h-18  xl:w-36 xl:h-36 justify-items-center place-content-center rounded-full border border-primary">
+                    <img src={`${item.icon}`} className="benefit-icon h-8 xl:h-12" />
+                  </div>
                 </div>
+                {/* Body */}
                 <div className="block space-y-1 justify-items-center">
                   <p className="benefit-title">{item.title}</p>
                   <p className="benefit-description">{item.description}</p>
