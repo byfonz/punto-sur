@@ -15,7 +15,6 @@ const Footer = () => {
       scrollTrigger: {
         trigger: footerRef.current,
         start: "top 80%",
-        markers: true,
       },
     });
     const q = gsap.utils.selector(footerRef);
