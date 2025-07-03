@@ -37,7 +37,7 @@ body {
 
 /* Hero Section */
 .hero-wrapper{
-  @apply w-screen h-full xl:h-[90vh] block pt-5 pb-5 justify-items-center bg-[url(/img/hero-bg.png)] bg-cover bg-center;
+  @apply w-screen h-screen block pt-5 pb-5 justify-items-center bg-[url(/img/hero-bg.png)] bg-cover bg-center;
 };
 .hero-container{
   @apply container grid grid-cols-1 lg:grid-cols-2 px-6 lg:gap-x-8 space-y-10 place-self-center justify-between;
@@ -48,7 +48,7 @@ body {
 }
 /* Form */
 .input-field{
-  @apply flex flex-col space-y-0.5;
+  @apply flex flex-col w-full space-y-0.5;
 }
 label{
   @apply text-sm text-black/20;
@@ -60,6 +60,11 @@ input{
 /* Footer */
 footer p{
   @apply text-sm lg:text-xl text-center lg:text-start;
+}
+
+/* Typography */
+.scramble-text{
+  @apply text-xl font-semibold text-black;
 }
 
 /* Benefits */
@@ -89,11 +94,8 @@ footer p{
 .icon-details{
   @apply h-6 xl:h-8;
 }
-.description-heading{
-  @apply text-2xl lg:text-3xl xl:text-4xl text-black font-semibold text-center md:text-start;
-}
 .detail-title{
-  @apply xl:text-2xl text-black;
+  @apply text-2xl lg:text-3xl xl:text-4xl text-black font-semibold text-center md:text-start text-black;
 }
 .detail-subtitle{
   @apply text-xs xl:text-base text-black;

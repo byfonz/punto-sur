@@ -30,7 +30,7 @@ const SectionLocation = () => {
 
   });
   return (
-    <div ref={locationRef} className="w-full py-10 justify-items-center">
+    <div ref={locationRef} className="w-full h-full py-10 justify-items-center">
       <div className="container pb-8 space-y-4 lg:space-y-8 justify-items-center border-b border-gray-200">
         <h4 className="text-xl lg:text-5xl">
           Vive en el centro del{" "}

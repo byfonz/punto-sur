@@ -3,8 +3,10 @@ import React from "react";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
+import ScrambleTextPlugin from "gsap/ScrambleTextPlugin";
 
 gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrambleTextPlugin);
 
 const benefits = [
   {
@@ -34,45 +36,37 @@ const Benefits = () => {
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: benefitsRef.current,
-        start: "top 80%",
+        start: "top 0%",
+        end: "bottom 0%",
       },
     });
     const q = gsap.utils.selector(benefitsRef);
 
-    tl.fromTo(
-      q(".section-subheading", "span"),
+
+    tl.to((".section-subheading"),
       {
-        y: 100,
-        opacity: 0,
-      },
-      {
+        scrambleText:{
+          text:'Por que elegir PUNTO SUR',
+          chars: 'ABCDLFGHIJKLMNOPRSTUWXYZ'
+        },
         y: 0,
         opacity: 1,
         duration: 1,
         ease: "power3.inOut",
       }
+    ).to(('.heading-start'),
+      {opacity: 1}
     );
 
-    tl.fromTo(
-      q("h3"),
-      {
-        y: 100,
-        opacity: 0,
-        duration: 1,
-        delay: 0.75,
-        ease: "power3.inOut",
-      },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 1,
-        delay: 0.5,
-        ease: "power3.inOut",
-      }
-    );
+    tl.fromTo(('.heading-reveal'),
+      {opacity: 0, y:100},
+      {opacity: 1, y:0, duration: 1},
+    )
+
+    
 
     const benefit = q(".benefit-icon");
-
+    
     benefit.forEach((item, i) => {
       const bg = item.querySelector(".benefit-icon-bg");
       const icon = item.querySelector(".benefit-icon");
@@ -88,7 +82,6 @@ const Benefits = () => {
         {
           scale: 1,
           opacity: 1,
-          duration: 1,
           ease: "power3.inOut",
         }
       )
@@ -102,7 +95,7 @@ const Benefits = () => {
             opacity: 1,
             y: 0,
             ease: "power2.inOut",
-            delay: 0.5,
+            delay: 0.05,
           }
         )
         .fromTo(
@@ -114,7 +107,7 @@ const Benefits = () => {
           {
             opacity: 1,
             y: 0,
-            delay: 0.3,
+            delay: 0.10,
             ease: "power2.inOut",
           }
         )
@@ -125,7 +118,7 @@ const Benefits = () => {
           },
           {
             opacity: 1,
-            delay: 0.75,
+            delay: 0.15,
             ease: "power2.inOut",
           }
         );
@@ -135,7 +128,7 @@ const Benefits = () => {
   return (
     <div
       ref={benefitsRef}
-      className="w-screen block justify-items-center items-start border-t boder-primary bg-black "
+      className="w-screen xl:h-[80vh] block justify-items-center items-start border-t boder-primary bg-black "
     >
       <div className="container px-6 md:px-6 lg:px-10 py-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-y-3 pb-8 justify-between">
@@ -148,7 +141,7 @@ const Benefits = () => {
             </p>
           </div>
           <div className="col-span-1">
-            <h3 className="text-4xl xl:text-5xl leading-12 xl:leading-16 font-medium">
+            <h3 className="heading-reveal text-4xl xl:text-5xl leading-12 xl:leading-16 font-medium">
               Combina diseño moderno, ubicación estratégica y amenidades
               exclusivas en un desarrollo{" "}
               <span className="text-black bg-primary">
@@ -161,7 +154,7 @@ const Benefits = () => {
           {benefits.map((item) => (
             <div
               key={item.id}
-              className="benefit-container col-span-1 pt-6 space-x-2.5 justify-items-center  items-center"
+              className="benefit-icon col-span-1 pt-6 space-x-2.5 justify-items-center  items-center"
             >
               <div className="block w-full space-y-2 justify-items-center">
                 {/* Icon */}

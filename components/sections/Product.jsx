@@ -86,13 +86,17 @@ const Product = () => {
     const tl = gsap.timeline({
       scrollTrigger:{
         trigger: productRef.current,
-        start: "top 80%",
+        start: "top 0%",
+        pin: true,
+        end: "bottom 80%",
+        scrub: true,
+        markers: true,
       }
     });
     const q = gsap.utils.selector(productRef);
 
     tl.fromTo(
-      q("h3"),
+      ("h3"),
       {
         opacity: 0,
         y: 100,
@@ -104,10 +108,7 @@ const Product = () => {
         delay: 0.5,
         ease: "power2.inOut",
       }
-    );
-
-    tl.fromTo(
-      q(".product-body"),
+    ).fromTo((".product-body"),
       {
         opacity: 0,
         y: 100,
@@ -119,10 +120,7 @@ const Product = () => {
         delay: 0.5,
         ease: "power2.inOut",
       }
-    );
-
-    tl.fromTo(
-      q("button"),
+    ).fromTo(("button"),
       {
         opacity: 0,
         y: 100,
@@ -137,7 +135,7 @@ const Product = () => {
   });
 
   return (
-    <div ref={productRef} className="w-scren justify-center">
+    <div ref={productRef} className="w-screen justify-center">
       <div className="block w-full h-full px-6 md:px-8 lg:px-10 py-10 space-y-10 justify-items-center bg-white">
         <div className="grid grid-cols-1 md:grid-cols-2 container py-10 space-y-5 justify-items-center justify-between">
           <div className="col-span-1 w-full justify-items-center md:justify-start">

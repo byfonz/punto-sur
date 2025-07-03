@@ -31,7 +31,7 @@ const SectionContact = () => {
 
   })
   return (
-    <div ref={contactRef} id="contact" className="contact w-full xl:h-[800px] py-10 justify-items-center  justify-between bg-[url(/img/fachade-02.png)] bg-cover bg-center">
+    <div ref={contactRef} id="contact" className="contact w-full h-full py-10 justify-items-center  justify-between bg-[url(/img/fachade-02.png)] bg-cover bg-center">
       <div className="h-full grid grid-cols md:grid-cols-2 container px-6 md:px-8 gap-x-10 space-y-8 justify-items-center items-center justify-between">
         <div className="col-span-1 w-full place-items-center">
           <h4 className="section-heading h-full text-3xl xl:text-5xl text-center md:text-start">
