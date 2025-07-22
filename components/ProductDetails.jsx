@@ -180,7 +180,7 @@ const ProductDetails = () => {
   });
 
   return (
-    <div ref={productDetailsRef} className="w-full justify-items-center">
+    <div className="w-full justify-items-center">
       <div className="grid container grid-cols-1 lg:grid-cols-2 gap-y-5 lg:gap-x-8 items-center  pb-10">
         <div className="col-span-1 w-full space-y-6">
           <div className="product-description block space-y-4 xl:space-y-12">
@@ -198,7 +198,7 @@ const ProductDetails = () => {
                     />
                   </div>
                   <div className="flex space-x-0.5">
-                    <span className="scramble-contruction scramble-text"/>
+                    <span className="property-detail scramble-contruction scramble-text"/>
                     <p className="detail-subtitle">Construcción</p>
                   </div>
                 </div>
@@ -212,7 +212,7 @@ const ProductDetails = () => {
                     />
                   </div>
                   <div className="flex space-x-0.5">
-                    <span className="scramble-number scramble-text">1 </span>
+                    <span className="property-detail scramble-number scramble-text">1 </span>
                     <p className="detail-subtitle">Recamará</p>
                   </div>
                 </div>
@@ -226,7 +226,7 @@ const ProductDetails = () => {
                     />
                   </div>
                   <p className="detail-subtitle">
-                    <span className="scramble-number scramble-text">1 </span>
+                    <span className="property-detail scramble-number scramble-text">1 </span>
                     Baño
                   </p>
                 </div>
@@ -242,8 +242,8 @@ const ProductDetails = () => {
                     />
                   </div>
                   <div className="flex space-x-0">
-                    <span className="scramble-patio scramble-text"/>
-                    <p className="detail-subtitle">(Nivel 1)</p>
+                    <span className="property-detail scramble-patio scramble-text"/>
+                    <p className="property-detail">(Nivel 1)</p>
                   </div>
                 </div>
                 {/* Patio Icon */}
@@ -255,8 +255,8 @@ const ProductDetails = () => {
                       className="icon-icon"
                     />
                   </div>
-                  <p className="detail-subtitle">
-                    <span className="scramble-roof scramble-text">
+                  <p className="property-detail">
+                    <span className="property-detail scramble-roof scramble-text">
                       Terraza{" "}
                     </span>
                     (Nivel 2)

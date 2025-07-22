@@ -1,17 +1,46 @@
 "use client";
 import React from "react";
-import { useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
+import { getNav } from "@/utils/api";
 import gsap from "gsap";
 import Link from "next/link";
+import NavMenu from "./Menus/NavMenu";
+import { useRouter } from "next/navigation";
+import { HiMenuAlt2 } from "react-icons/hi";
 
 const NavBar = () => {
+  const [openMenu, setOpenMenu] = useState(false);
+  const [navItems, setNavItems] = useState([]);
+  const [loading, setLoading] = useState(true);
   const navRef = useRef(null);
+  const router = useRouter();
 
+  //Get Page Data
+    useEffect(() => {
+      async function loadData() {
+        try {
+          const navData = await getNav('navs','Punto Sur');
+          const navItem = navData?.attributes?.item || [];
+          setNavItems(navItem);
+        } catch (error) {
+          console.error('Error fetching homepage:', error);
+        }finally{
+          setLoading(false);
+        }
+      }
+  
+      loadData();
+    }, []);
+
+    
+
+  //Use Animation
   useEffect(() => {
     const tl = gsap.timeline();
     const q = gsap.utils.selector(navRef);
 
-    tl.fromTo(q("img"),
+    tl.fromTo(
+      q("img"),
       {
         y: 100,
         opacity: 0,
@@ -24,7 +53,8 @@ const NavBar = () => {
       }
     );
 
-    tl.fromTo(q(".btn"),
+    tl.fromTo(
+      q(".btn"),
       {
         y: 100,
         opacity: 0,
@@ -38,17 +68,39 @@ const NavBar = () => {
       }
     );
   });
+
+  const handleOpenMenu = () => {
+    setOpenMenu(!openMenu);
+  };
+
+  const handleCloseMenu = () => {
+    setOpenMenu(false);
+  };
+
   return (
-    <nav ref={navRef} className=" w-full justify-items-center z-10">
-      <div className="flex container px-4 md:px-6 lg:px-8 py-6 justify-between">
+    <header className="flex min-w-screen justify-center items-center mt-6 px-6">
+      <nav className="container flex justify-between items-center py-6">
         <a href="/descuento-modelo-b">
-          <img src="/img/logo-punto-sur.png" className="h-10 xl:h-14" />
+          <img src="/img/logo-punto-sur.png" className="nav-logo" />
         </a>
-        <Link href="#contact">
-          <button className="btn btn-outlined">Contacto</button>
-        </Link>
-      </div>
-    </nav>
+        <div className="flex w-auto space-x-8 items-center">
+          {navItems.map((item, index) => (
+              <Link key={item.id || index} href={`/${item.link}`}>
+                <span className="font-nexa uppercase text-sm font-medium hover:font-semibold">
+                  {item.title}
+                </span>
+              </Link>
+            ))
+          }
+        </div>
+        <button
+          onClick={handleOpenMenu}
+          className="block h-10 w-10 items-center justify-center"
+        >
+          <HiMenuAlt2 className="nav-toggle" />
+        </button>
+      </nav>
+    </header>
   );
 };
 

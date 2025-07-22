@@ -1,69 +1,30 @@
-"use client";
-import React from "react";
-import { useRef, useEffect } from "react";
-import gsap from "gsap";
-import Form from "../Form";
+import React from 'react';
+import CalendlyButton from '@/components/Buttons/CalendlyButton';
 
-const Hero = () => {
-  const heroRef = useRef(null);
+const HeroProducts = ({ data }) => {
+  const heading = data?.body?.heading || 'Sin título';
+  const subheading = data?.body?.subheading;
+  const backgroundImage = data?.background_image?.attributes?.url || '';
 
-  useEffect(() => {
-    const tl = gsap.timeline();
-    const q = gsap.utils.selector(heroRef);
+  const bgImageUrl = backgroundImage ? `${STRAPI_URL}${backgroundImage}` : null;
 
-    tl.fromTo(q("img"),
-      {
-        y: 100,
-        opacity: 0,
-      },
-      {
-        y: 0,
-        opacity: 1,
-        ease: "power2.inOut",
-        duration: 1,
-        delay: 0.75,
-      }
-    );
-
-    tl.fromTo(q(".hero-body"),
-      {
-        y: 100,
-        opacity: 0,
-      },
-      {
-        y: 0,
-        opacity: 1,
-        ease: "power2.inOut",
-        duration: 1,
-        delay: 0.75,
-      }
-    );
-
-    tl.fromTo(q(".form"),
-    {
-       y: 100,
-        opacity: 0,
-    },
-    {
-       y: 0,
-        opacity: 1,
-        ease: "power2.inOut",
-        duration: 1,
-        delay: 0.75,
-    }
-  )
-  });
   return (
-    <div
-      ref={heroRef}
-      className="w-full flex flex-col justify-center"
+    <section 
+      className="w-screen h-screen items-center justify-center text-center"
+      style={{
+        backgroundImage: bgImageUrl ? `url(${bgImageUrl})` : "none",
+        backgroundColor: !bgImageUrl ? "#1b1c1c" : "transparent",
+      }}
     >
-      <img src="/img/banner-disccount.png" className="w-[480px] xl:w-[680px]" />
-        <p className="hero-body text-sm xl:text-xl uppercase text-center lg:text-start">
-          Vive con domótica, rooftop y ubicación estratégica en uno de los
-          desarrollos más exclusivos de Mexicali. Un espacio moderno para
-          invertir o vivir.
-        </p>
-    </div>
+      <div className="container h-full place-content-center">
+        <h1 className="hero-heading">{heading}</h1>
+        <p className="hero-subheading">{subheading}</p>
+        <CalendlyButton url='https://calendly.com/coord-marketing-quantumgrupo/30min'/>
+        <button className='button-primary'>Agendar Cita</button>
+      </div>
+
+    </section>
   );
 };
+
+export default HeroProducts;

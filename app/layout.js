@@ -1,24 +1,27 @@
 import localFont from 'next/font/local';
 import Script from "next/script";
 import "./globals.css";
+import { getNav } from '@/utils/api';
+import NavBar from '@/components/NavBar';
 import Footer from '@/components/Footer';
+import PageTransition from '@/components/PageTransition';
 
 const carmenSans = localFont({
   src: [
     {
       path: './fonts/CarmenSans-Heavy.otf',
       weight: '900',
-      style: 'bolder',
+      style: 'normal',
     },
     {
       path: './fonts/CarmenSans-ExtraBold.otf',
       weight: '800',
-      style: 'bold',
+      style: 'normal',
     },
     {
       path: './fonts/CarmenSans-Bold.otf',
       weight: '700',
-      style: 'bold',
+      style: 'normal',
     },
     {
       path: './fonts/CarmenSans-SemiBold.otf',
@@ -45,6 +48,24 @@ const carmenSans = localFont({
   display: 'swap',
 });
 
+const nexa = localFont({
+  src:[
+    {
+      path: './fonts/Nexa/Nexa-ExtraLight.ttf',
+      weight: '200',
+      style: 'normal',
+    },
+    {
+      path: './fonts/Nexa/Nexa-Heavy.ttf',
+      weight: '700',
+      style: 'normal',
+    }
+  ],
+  variable: '--font-nexa',
+  display: 'swap',
+})
+
+
 
 export const metadata = {
   title: "Punto Sur",
@@ -52,9 +73,10 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
+
   return (
-    <html lang="en" className={carmenSans.variable}>
-      <body >
+    <html lang="en" className={`${carmenSans.variable} ${nexa.variable}`}>
+      <body className='w-screen min-h-screen'>
         {/* ✅ Google Analytics */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-N5Q2BQYDVQ"
@@ -83,8 +105,9 @@ export default function RootLayout({ children }) {
             fbq('track', 'PageView');
           `}
         </Script>
+        
+        <NavBar/>
         {children}
-        <Footer/>
       </body>
     </html>
   );

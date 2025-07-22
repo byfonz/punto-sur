@@ -1,4 +1,8 @@
 @import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 
 :root {
   --background: #ffffff;
@@ -21,18 +25,98 @@
 body {
   background: var(--background);
   color: var(--foreground);
+  font-family: var(--carmenSans)
 }
 
+/* Layout */
+.page-container{
+  @apply container h-full px-6 place-content-center place-items-center space-y-5;
+}
+.page-container-grid{
+  @apply w-screen grid grid-cols-1 lg:grid-cols-2 justify-items-center lg:gap-x-8;
+}
+.section-col{
+  @apply min-h-full col-span-1 flex flex-col justify-items-center place-content-center space-y-5;
+}
 
-/* Button */
-.btn{
-  @apply flex px-3 xl:px-4 xl:py-3 py-1.5 rounded;
+/* Typography */
+.scramble-text{
+  @apply text-xl font-semibold text-black;
 }
-.btn-primary {
-  @apply font-semibold xl:text-xl border bg-primary;
+.hero-heading{
+  @apply lg:text-2xl;
 }
-.btn-outlined{
-  @apply border border-white rounded-md hover:bg-primary hover:text-white;
+.hero-subheading{
+  @apply text-lg font-medium;
+}
+.heading{
+  @apply font-bold uppercase text-[2.25rem] md:text-[3.5rem] lg:text-[4.5rem];
+}
+.subheading{
+  @apply font-medium text-[1.75rem] md:text-[2.5rem] lg:text-[3rem];
+}
+.section-body{
+  @apply text-lg lg:text-lg text-center lg:text-start;
+}
+.amenity-title{
+  @apply text-[1.75rem] md:text-[2.25rem] text-primary;
+}
+.step-heading{
+  @apply text-xl text-black font-medium;
+};
+.step-subheading{
+  @apply text-base text-black;
+};
+.product-heading{
+  @apply text-xl xl:text-7xl;
+}
+.property-description{
+  @apply text-lg lg:text-lg text-start;
+}
+.property-detail-title{
+  @apply xl:text-xl text-black font-medium;
+}
+.property-price{
+  @apply text-4xl text-black font-bold;
+}
+.property-detail{
+  @apply text-base xl:text-xl text-black;
+}
+
+.button-container{
+  @apply flex w-full justify-between;
+}
+
+/* Buttons */
+.button{
+  @apply flex min-w-max px-3 xl:px-4 xl:py-3 py-1.5 rounded;
+}
+.button-primary{
+  @apply border border-primary bg-zinc-950;
+}
+.button-secondary {
+  @apply text-black xl:text-xl border bg-primary;
+}
+.button-outlined{
+  @apply text-black border border-primary rounded-md hover:bg-primary hover:text-white hover:bg-zinc-950 hover:border-primary hover:border-2;
+}
+.button-link{
+  @apply  text-xl;
+}
+.button-calendly{
+  @apply flex items-center space-x-4 border-primary bg-zinc-950;
+}
+.whatsapp-button{
+  @apply flex items-center space-x-4 text-white bg-[#25d366];
+}
+.contact-button{
+  @apply flex p-6 justify-between items-center border border-gray-400 rounded-lg hover:border-primary;
+}
+.contact-button-body{
+  @apply block space-y-2 justify-items-start;
+}
+.nav-toggle{
+  @apply text-xl lg:text-2xl;
 }
 
 /* Hero Section */
@@ -46,15 +130,54 @@ body {
 .map{
   @apply xl:h-[30rem]
 }
+
+/* Cards */
+.property-card{
+  @apply block min-w-full space-y-3.5;
+}
+.property-card-image{
+  @apply w-full min-h-[240px] bg-linear-to-t from-zinc-950 to-transparent rounded-xl;
+}
+.property-detail-item{
+  @apply flex space-x-2 items-center;
+}
+
+
 /* Form */
+.form-wrapper{
+  @apply w-full p-4 md:px-6 lg:px-8 bg-white rounded-lg;
+}
+.form{
+  @apply flex flex-col space-y-6;
+};
 .input-field{
   @apply flex flex-col w-full space-y-0.5;
-}
+};
 label{
-  @apply text-sm text-black/20;
-}
+  @apply text-sm xl:text-xl font-medium text-black;
+};
 input{
-  @apply text-black font-medium py-1 border-b focus:outline-0
+  @apply text-sm text-black py-2 border-b-2 focus:outline-0 focus:border-primary;
+};
+select {
+  @apply text-sm text-black py-2 border-b-2 focus:border-primary focus:outline-0;
+}
+option{
+  @apply text-sm text-black;
+}
+
+/* Swiper */
+
+
+/* Images */
+.nav-logo{
+  @apply h-8;
+}
+.hero-banner{
+  @apply w-[240px] xl:w-[400px];
+}
+.calendly-logo{
+  @apply h-5;
 }
 
 /* Footer */
@@ -62,14 +185,11 @@ footer p{
   @apply text-sm lg:text-xl text-center lg:text-start;
 }
 
-/* Typography */
-.scramble-text{
-  @apply text-xl font-semibold text-black;
-}
+
 
 /* Benefits */
 .benefit-title{
-  @apply font-semibold text-xl xl:text-3xl text-center lg:text-start;
+  @apply font-semibold text-xl xl:text-3xl text-center lg:text-start text-white;
 }
 .benefit-description{
   @apply text-sm xl:text-xl text-center lg:text-start;
@@ -101,22 +221,72 @@ footer p{
   @apply text-xs xl:text-base text-black;
 }
 
+/* Ant Buttons*/
+.ant-btn,
+.ant-btn-default,
+.ant-btn-color-default,
+.ant-btn-variant-outlined{
+  background-color: #171717 !important;
+  border-color: #DFBB7F !important;
+  border-width: 4.75px !important;
+  color: white !important;
+}
+/* Ant Desing Inputs */
+.ant-input,
+.ant-form-item-label label{
+  font-family: var(--font-carmen), sans-serif, !important;
+  font-weight: 400;
+}
+.ant-input-outlined:hover{
+  border-color: #DFBB7F !important;
+}
+.ant-input-filled:focus-within{
+  border-color: #DFBB7F !important;
+}
+.ant-radio-checked,
+.ant-radio-inner{
+  border-color: #DFBB7F !important;
+  background-color: #DFBB7F !important;
+}
+
+/* Ant Design Tabs*/
+.ant-tabs-nav-wrap{
+  width: 100% !important;
+  justify-content: center !important;
+}
+.ant-tabs-tab{
+  font-family: var(--font-carmen), sans-serif !important;
+  font-size: 12px !important;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* React Phone Input*/
+.form-control{
+  width: 100% !important;
+}
+.form-control:focus-within{
+  border-color: #DFBB7F !important; 
+}
 
 /* Swiper */
 .swiper-slide{
-  width: 10rem !important;
+  width: 100% !important;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
 }
 
-@media (max-width: 1280px) {
-  .swiper-slide{
-    height: 40rem !important;
-    width: 28.75rem !important;
+/* Marquee animation */
+@keyframes marquee {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
   }
 }
-
-@media (min-width: 1440px) {
-  .swiper-slide{
-    height: 40rem !important;
-    width: 480px !important;
-  }
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+  white-space: nowrap;
 }

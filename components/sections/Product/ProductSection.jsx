@@ -5,7 +5,7 @@ import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
-import ProductDetails from "../ProductDetails";
+import ProductDetails from "@/components/ProductDetails";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -135,7 +135,7 @@ const Product = () => {
   });
 
   return (
-    <div ref={productRef} className="w-screen justify-center">
+    <div className="w-screen justify-center">
       <div className="block w-full h-full px-6 md:px-8 lg:px-10 py-10 space-y-10 justify-items-center bg-white">
         <div className="grid grid-cols-1 md:grid-cols-2 container py-10 space-y-5 justify-items-center justify-between">
           <div className="col-span-1 w-full justify-items-center md:justify-start">
